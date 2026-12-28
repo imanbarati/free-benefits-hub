@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Benefits Hub — iman</title><meta name="description" content="Verified free APIs, AI credits, cloud, GPU, domains and software. Ranked S/A/B/C, Iran eligibility flagged.">
+<style>
+:root{--bg:#0a1628;--card:#12233f;--ink:#eef4ff;--mut:#9db4d4;--acc:#f5b921;--ok:#2ecc71;--bad:#ff6b6b;--warn:#ffb347}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 16px 8px;max-width:1100px;margin:auto}h1{margin:0;font-size:28px}h1 span{color:var(--acc)}
+.sub{color:var(--mut);font-size:14px;line-height:1.5}
+nav{position:sticky;top:0;background:rgba(10,22,40,.96);padding:10px 12px;display:flex;gap:8px;overflow-x:auto;z-index:5;border-bottom:1px solid #1e3a5f}
+nav button{flex:0 0 auto;background:#1a3050;color:var(--ink);border:1px solid #2a4a75;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+nav button.on{background:var(--acc);color:#111;font-weight:700}
+.tools{max-width:1100px;margin:auto;padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.tools input,.tools select{background:#12233f;color:var(--ink);border:1px solid #2a4a75;border-radius:10px;padding:10px;font-size:15px}
+.tools input{flex:1;min-width:180px}
+main{max-width:1100px;margin:auto;padding:8px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid #1e3a5f;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:18px}.benefit{font-size:15px;line-height:1.45}
+.meta{color:var(--mut);font-size:13px;line-height:1.5}
+.tier{font-weight:800;border-radius:8px;padding:2px 9px;font-size:13px}
+.S{background:var(--acc);color:#111}.A{background:#2ecc71;color:#062b16}.B{background:#4a90d9;color:#fff}.C{background:#5a6b82;color:#fff}
+.tag{display:inline-block;background:#1a3050;border:1px solid #2a4a75;border-radius:999px;padding:2px 9px;font-size:12px;margin:2px 2px 0 0}
+.alert{color:var(--warn)}.bad{color:var(--bad)}.ok{color:var(--ok)}
+a.btn{display:inline-block;background:var(--acc);color:#111;font-weight:700;text-decoration:none;border-radius:10px;padding:10px 14px;text-align:center;margin-top:auto}
+.row{display:flex;gap:8px}.row button{flex:1;background:#1a3050;color:var(--ink);border:1px solid #2a4a75;border-radius:10px;padding:9px;cursor:pointer;font-size:13px}
+.count{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:700}
+footer{max-width:1100px;margin:auto;padding:20px 16px;color:var(--mut);font-size:13px;line-height:1.6}
+.empty{color:var(--mut);padding:30px;text-align:center}
+</style></head><body>
+<header><h1>🎁 Free Benefits <span>Hub</span></h1>
+<p class="sub">Verified on official sources only · Ranked S/A/B/C by real value after requirements · Iran/sanctions eligibility flagged honestly · Unconfirmed = <b>unverified</b><br>
+Last scan: <span id="scan">—</span> · Scan schedule: 3×/day (08:00 / 14:00 / 20:00 Tehran) · Sources: official sites + X / Reddit / GitHub / LINUX DO / V2EX leads (EN/中文/PT)</p></header>
+<nav id="tabs"></nav>
+<div class="tools"><input id="q" type="search" placeholder="Search benefits…"><select id="cat"><option value="">All categories</option></select>
+<select id="iran"><option value="">Iran: any</option><option value="ok">Iran likely OK</option><option value="blocked">Iran blocked / card wall</option></select></div>
+<main><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>Nothing here yet — mark cards Redeemed / ★ Collection and they appear in those tabs.</div></main>
+<footer>⚠️ Free tiers change without notice — always confirm on the official link before relying on an offer. Never enter card details on unofficial “coupon” sites. “Iran blocked” means the provider's terms/payment/region rules likely prevent signup from Iran; do not misrepresent residence or identity — use only offers you genuinely qualify for. Redeemed/Collection state is saved on this device only.</footer>
+<script>
+const TABS=["Today","S-Tier Highlights","Expiring Soon","Permanently Free","Already Redeemed","My Collection","Archived"];
+let data=[],tab="Today";
+const store=JSON.parse(localStorage.getItem("fbh")||"{}"); // id -> {redeemed,star,archived}
+function save(){localStorage.setItem("fbh",JSON.stringify(store))}
+const tabsEl=document.getElementById("tabs");
+TABS.forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{tab=t;render()};b.dataset.t=t;tabsEl.appendChild(b)});
+function countdown(d){if(!d)return"Permanent / no deadline";const ms=new Date(d)-Date.now();if(ms<0)return"EXPIRED";const days=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24;return days+"d "+h+"h left ("+d+")"}
+function inTab(o){const s=store[o.id]||{};const today=new Date().toISOString().slice(0,10);
+ if(tab==="Today")return o.added===today&&!s.archived;
+ if(tab==="S-Tier Highlights")return o.tier==="S"&&!s.archived;
+ if(tab==="Expiring Soon")return o.deadline&&new Date(o.deadline)>Date.now()&&!s.archived;
+ if(tab==="Permanently Free")return !o.deadline&&o.permanent&&!s.archived;
+ if(tab==="Already Redeemed")return !!s.redeemed;
+ if(tab==="My Collection")return !!s.star;
+ if(tab==="Archived")return !!s.archived||(o.deadline&&new Date(o.deadline)<Date.now());
+ return true}
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){[...tabsEl.children].forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+ const q=document.getElementById("q").value.toLowerCase(),cat=document.getElementById("cat").value,iran=document.getElementById("iran").value;
+ let list=data.filter(inTab).filter(o=>(!cat||o.category===cat)&&(!iran||o.iran_status===iran)&&(!q||JSON.stringify(o).toLowerCase().includes(q)));
+ if(tab==="Expiring Soon")list.sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
+ else list.sort((a,b)=>"SABC".indexOf(a.tier)-"SABC".indexOf(b.tier));
+ document.getElementById("empty").hidden=list.length>0;
+ document.getElementById("grid").innerHTML=list.map(o=>{const s=store[o.id]||{};
+  return `<article class="card"><div><span class="tier ${o.tier}">${o.tier}-TIER</span> <span class="tag">${esc(o.category)}</span>${o.verified?"":' <span class="tag alert">unverified</span>'}</div>
+  <h3>${esc(o.name)}</h3><div class="benefit">${esc(o.benefit)}</div>
+  <div class="meta">💰 Value: <b>${esc(o.value||"unverified")}</b><br>⏳ <span class="count">${countdown(o.deadline)}</span><br>
+  📋 ${esc(o.requirements)}<br>🇮🇷 <span class="${o.iran_status==="ok"?"ok":"bad"}">${esc(o.iran)}</span><br>
+  ${o.alerts?.length?'<span class="alert">⚠️ '+o.alerts.map(esc).join(" · ")+"</span><br>":""}
+  🔎 Last checked: ${esc(o.last_checked)} · Source: official</div>
+  <a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">Official link ↗</a>
+  <div class="row"><button onclick="toggle('${o.id}','redeemed')">${s.redeemed?"✓ Redeemed":"Mark redeemed"}</button>
+  <button onclick="toggle('${o.id}','star')">${s.star?"★ Collected":"☆ Collect"}</button>
+  <button onclick="toggle('${o.id}','archived')">${s.archived?"Unarchive":"Archive"}</button></div></article>`}).join("")}
+function toggle(id,k){store[id]=store[id]||{};store[id][k]=!store[id][k];save();render()}
+document.getElementById("q").oninput=render;document.getElementById("cat").onchange=render;document.getElementById("iran").onchange=render;
+fetch("data/offers.json").then(r=>r.json()).then(j=>{data=j.offers;document.getElementById("scan").textContent=j.last_scan;
+ const cats=[...new Set(data.map(o=>o.category))];cats.forEach(c=>{const op=document.createElement("option");op.textContent=c;document.getElementById("cat").appendChild(op)});render()});
+</script></body></html>
