@@ -1,5 +1,5 @@
 {
- "last_scan": "2026-12-29 11:31 Tehran",
+ "last_scan": "2026-12-29 19:31 Tehran",
  "offers": [
   {
    "id": "cloudflare-free",
@@ -661,6 +661,51 @@
    "last_checked": "2026-12-29"
   },
   {
+   "id": "byteplus-vstart",
+   "name": "BytePlus AI Startups Accelerator (V-Start)",
+   "category": "Startup Credits",
+   "tier": "A",
+   "benefit": "Up to $100,000 cloud coupons, $6.5K voice AI model credits & 10B+ LLM tokens, $137K+ cloud resource subsidies, 5+ workshops (official page figures; allocation by review)",
+   "value": "$100,000 max verified",
+   "requirements": "Startup round D or earlier, technical innovation, AI/enterprise/e-commerce focus; application form",
+   "url": "https://www.byteplus.com/en/contact-us/vstart",
+   "iran": "Not confirmed eligible from Iran — apply truthfully, do not misrepresent location",
+   "iran_status": "blocked",
+   "alerts": [
+    "Application/approval",
+    "Maximums not guaranteed",
+    "Credit validity not published on program page"
+   ],
+   "deadline": null,
+   "permanent": false,
+   "verified": true,
+   "added": "2026-12-29",
+   "last_checked": "2026-12-29"
+  },
+  {
+   "id": "novita-startups",
+   "name": "Novita Sandbox Startup Program up to $10k",
+   "category": "Startup Credits",
+   "tier": "A",
+   "benefit": "Up to $10,000 Agent Sandbox credits (code/browser/desktop sandboxes only, NOT Model APIs), valid up to 6 months; upfront or unlocked by paid usage per approval",
+   "value": "$10,000 max verified",
+   "requirements": "Startup building AI agents/coding tools with sandbox use case; bootstrapped may apply; prioritizes funding/traction",
+   "url": "https://novita.ai/startups",
+   "iran": "Not confirmed eligible from Iran — apply truthfully, do not misrepresent location",
+   "iran_status": "blocked",
+   "alerts": [
+    "Application/review",
+    "Sandbox only, no Model APIs",
+    "Credits expire up to 6 months",
+    "Some credits unlock only with paid usage"
+   ],
+   "deadline": null,
+   "permanent": false,
+   "verified": true,
+   "added": "2026-12-29",
+   "last_checked": "2026-12-29"
+  },
+  {
    "id": "oracle-free",
    "name": "Oracle Always Free",
    "category": "Cloud/Hosting",
@@ -1027,6 +1072,28 @@
     "Credit expiry not stated on program page"
    ],
    "deadline": null,
+   "permanent": false,
+   "verified": true,
+   "added": "2026-12-29",
+   "last_checked": "2026-12-29"
+  },
+  {
+   "id": "fish-audio-s3-free",
+   "name": "Fish Audio S3 Pro free (s3-pro-free)",
+   "category": "AI API",
+   "tier": "B",
+   "benefit": "Flagship TTS model free as s3-pro-free (paid s3-pro $15/million UTF-8 bytes, ~12h speech), no numeric cap published, without enterprise guarantees",
+   "value": "unverified",
+   "requirements": "Fish Audio account + API key, model header s3-pro-free, omit latency",
+   "url": "https://fish.audio/blog/fish-audio-s3-pro/",
+   "iran": "Not confirmed eligible from Iran — test signup truthfully, do not misrepresent residence",
+   "iran_status": "blocked",
+   "alerts": [
+    "EXPIRING: free through 2026-12-31",
+    "No published numeric cap",
+    "No TTFA/DPA/ZDR guarantees"
+   ],
+   "deadline": "2026-12-31",
    "permanent": false,
    "verified": true,
    "added": "2026-12-29",
