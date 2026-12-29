@@ -15,11 +15,9 @@ Verified free APIs/tokens, AI credits/subscriptions, GPUs, servers, cloud, domai
 Today · S-Tier Highlights · Expiring Soon · Permanently Free · Already Redeemed · My Collection · Archived
 (Redeemed/Collection/Archive state is stored in the phone browser's localStorage.)
 
-## Scan schedule (3×/day)
-Muse cron `free-benefits-hub-scan`, interval 8h, Tehran time — each run:
-1. Scans official pages + X/Reddit/GitHub/LINUX DO/V2EX leads (EN/ZH/PT) for new/changed free offers.
-2. Verifies each on the official source; drops or marks unverified anything unconfirmed.
-3. Updates `data/offers.json` (added date, deadline, last_checked), removes/expires dead offers to Archived.
-4. Commits + pushes; GitHub Pages redeploys. Reports only new S/A-tier or expiring-soon finds to iman.
+## Handoff / scan status
+**Hunter cron REMOVED 2026-12-29 by iman's order — do not restart automatic scanning without his explicit ask.**
+See [HANDOFF.md](HANDOFF.md) for full status, schema, scan spec, top offers, expiring offers, and queued leads.
+Manual scans only when iman asks: verify on official source, update `data/offers.json`, commit + push, verify Pages.
 
 Data: `data/offers.json` — one object per offer, see existing entries for schema.
